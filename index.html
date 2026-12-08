@@ -5,545 +5,434 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sanjiv Khare — Backend .NET Engineer</title>
     <meta name="description" content="Backend .NET engineer with 3 years of experience building ASP.NET Core APIs, EF Core data layers, and modernizing legacy .NET systems.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <meta name="theme-color" content="#0a0e14">
+    <link rel="icon" type="image/png" href="./images/favicon.png">
+
+    <!-- Link previews (LinkedIn, WhatsApp, Slack, etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Sanjiv Khare — Backend .NET Engineer">
+    <meta property="og:description" content="ASP.NET Core APIs, SQL Server data layers and legacy .NET modernization. Based in Pune, India.">
+    <meta property="og:url" content="https://sanjivkharegitsync.github.io/SanjivKhareInfo/">
+    <meta property="og:image" content="https://avatars.githubusercontent.com/u/255789980?v=4">
+    <meta name="twitter:card" content="summary">
+
     <style>
         :root {
             --bg: #0a0e14;
             --bg2: #0f1420;
             --surface: #121826;
+            --surface2: #161e2e;
             --border: #232c3d;
+            --border-hi: #34405a;
             --text: #e8edf5;
             --muted: #8b98ac;
             --accent: #7bdcb5;
             --accent2: #7c9cff;
-            --mono: 'SFMono-Regular',ui-monospace,Menlo,Consolas,monospace;
-            --sans: -apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif;
+            --mono: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+            --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+            --radius: 16px;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0
-        }
-
-        html {
-            scroll-behavior: smooth
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0 }
+        html { scroll-behavior: smooth; scroll-padding-top: 72px }
 
         body {
             background: var(--bg);
             color: var(--text);
             font-family: var(--sans);
             line-height: 1.65;
-            overflow-x: hidden
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
-        a {
-            color: inherit;
-            text-decoration: none
+        a { color: inherit; text-decoration: none }
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 6px;
         }
 
-        .wrap {
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 0 24px
-        }
+        .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px }
 
-        /* stack strip */
+        /* ---------- stack strip ---------- */
         .stackstrip {
             border-bottom: 1px solid var(--border);
             background: var(--bg2);
-            padding: 14px 0;
+            padding: 12px 0;
             overflow: hidden;
             white-space: nowrap;
-            position: relative
+            position: relative;
         }
-
-            .stackstrip::before, .stackstrip::after {
-                content: '';
-                position: absolute;
-                top: 0;
-                bottom: 0;
-                width: 60px;
-                z-index: 2;
-                pointer-events: none
-            }
-
-            .stackstrip::before {
-                left: 0;
-                background: linear-gradient(90deg,var(--bg2),transparent)
-            }
-
-            .stackstrip::after {
-                right: 0;
-                background: linear-gradient(270deg,var(--bg2),transparent)
-            }
-
+        .stackstrip::before, .stackstrip::after {
+            content: ''; position: absolute; top: 0; bottom: 0; width: 80px; z-index: 2; pointer-events: none;
+        }
+        .stackstrip::before { left: 0; background: linear-gradient(90deg, var(--bg2), transparent) }
+        .stackstrip::after { right: 0; background: linear-gradient(270deg, var(--bg2), transparent) }
         .stackstrip__track {
-            display: inline-flex;
-            gap: 36px;
-            animation: scroll 28s linear infinite;
-            padding-left: 36px
+            display: inline-flex; gap: 36px; padding-left: 36px;
+            animation: scroll 32s linear infinite;
         }
-
-        .stackstrip:hover .stackstrip__track {
-            animation-play-state: paused
-        }
-
+        .stackstrip:hover .stackstrip__track { animation-play-state: paused }
         .stackstrip__item {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-family: var(--mono);
-            font-size: 13px;
-            color: var(--muted);
-            letter-spacing: .02em
+            display: inline-flex; align-items: center; gap: 8px;
+            font-family: var(--mono); font-size: 12.5px; color: var(--muted); letter-spacing: .02em;
         }
+        .stackstrip__item b { color: var(--accent); font-weight: 600 }
+        @keyframes scroll { from { transform: translateX(0) } to { transform: translateX(-50%) } }
 
-            .stackstrip__item b {
-                color: var(--accent);
-                font-weight: 600
-            }
-
-        @keyframes scroll {
-            from {
-                transform: translateX(0)
-            }
-
-            to {
-                transform: translateX(-50%)
-            }
-        }
-
-        /* nav */
+        /* ---------- nav ---------- */
         nav {
-            position: sticky;
-            top: 0;
-            z-index: 10;
-            background: rgba(10,14,20,.85);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border)
+            position: sticky; top: 0; z-index: 20;
+            background: rgba(10, 14, 20, .82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
         }
-
-            nav .wrap {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                padding: 16px 24px
-            }
-
-        .brand {
-            font-weight: 700;
-            font-size: 15px
+        nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px }
+        .brand { font-weight: 700; font-size: 16px; letter-spacing: -.01em }
+        .brand span { color: var(--accent) }
+        .navlinks { display: flex; gap: 6px; font-size: 14px; color: var(--muted) }
+        .navlinks a { padding: 6px 12px; border-radius: 8px; transition: color .15s, background .15s }
+        .navlinks a:hover { color: var(--text); background: var(--surface) }
+        .navlinks a.navlinks__cta { color: var(--accent); border: 1px solid #2b4a40 }
+        .navlinks a.navlinks__cta:hover { background: rgba(123, 220, 181, .08) }
+        .menu-btn {
+            display: none; background: none; border: 1px solid var(--border); color: var(--text);
+            width: 40px; height: 40px; border-radius: 10px; cursor: pointer;
+            align-items: center; justify-content: center;
         }
+        .menu-btn svg { width: 20px; height: 20px }
 
-            .brand span {
-                color: var(--accent)
-            }
-
-        .navlinks {
-            display: flex;
-            gap: 28px;
-            font-size: 14px;
-            color: var(--muted)
+        /* ---------- hero ---------- */
+        .hero { position: relative; padding: 96px 0 80px; overflow: hidden }
+        .hero::before {
+            content: ''; position: absolute; inset: 0; z-index: -1;
+            background:
+                radial-gradient(600px 340px at 12% 10%, rgba(123, 220, 181, .10), transparent 70%),
+                radial-gradient(520px 320px at 88% 30%, rgba(124, 156, 255, .10), transparent 70%);
         }
-
-            .navlinks a:hover {
-                color: var(--text)
-            }
-
-        /* hero */
-        .hero {
-            padding: 100px 0 70px
+        .hero::after {
+            content: ''; position: absolute; inset: 0; z-index: -1; opacity: .35;
+            background-image:
+                linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
         }
-
+        .hero__grid { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center }
         .hero__eyebrow {
-            font-family: var(--mono);
-            color: var(--accent);
-            font-size: 13px;
-            letter-spacing: .08em;
-            margin-bottom: 18px;
-            display: flex;
-            align-items: center;
-            gap: 10px
+            display: inline-flex; align-items: center; gap: 10px;
+            font-family: var(--mono); color: var(--accent); font-size: 12.5px; letter-spacing: .06em;
+            padding: 6px 14px; border: 1px solid #2b4a40; border-radius: 99px;
+            background: rgba(123, 220, 181, .06); margin-bottom: 22px;
         }
-
-            .hero__eyebrow::before {
-                content: '';
-                width: 8px;
-                height: 8px;
-                border-radius: 50%;
-                background: var(--accent);
-                box-shadow: 0 0 12px var(--accent);
-                display: inline-block
-            }
-
+        .hero__eyebrow::before {
+            content: ''; width: 8px; height: 8px; border-radius: 50%;
+            background: var(--accent); box-shadow: 0 0 10px var(--accent);
+            animation: pulse 2.4s ease-in-out infinite;
+        }
+        @keyframes pulse { 50% { opacity: .35 } }
         .hero h1 {
-            font-size: clamp(32px,5.5vw,52px);
-            line-height: 1.12;
-            letter-spacing: -.02em;
-            font-weight: 700;
-            max-width: 780px
+            font-size: clamp(34px, 5.6vw, 56px); line-height: 1.1; letter-spacing: -.025em;
+            font-weight: 750; max-width: 720px;
+        }
+        .hero h1 .grad {
+            background: linear-gradient(120deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        .hero__welcome { margin-top: 22px; max-width: 600px; color: var(--muted); font-size: 16.5px }
+        .hero__cta { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap }
+        .hero__facts {
+            display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 36px;
+            font-size: 13.5px; color: var(--muted);
+        }
+        .hero__facts span { display: inline-flex; align-items: center; gap: 8px }
+        .hero__facts svg { width: 16px; height: 16px; color: var(--accent2) }
+
+        .avatar {
+            position: relative; width: 220px; height: 220px; border-radius: 50%;
+            padding: 4px; background: linear-gradient(140deg, var(--accent), var(--accent2));
+            box-shadow: 0 20px 60px rgba(124, 156, 255, .18);
+        }
+        .avatar img {
+            width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block;
+            background: var(--surface); border: 4px solid var(--bg);
         }
 
-            .hero h1 .grad {
-                background: linear-gradient(120deg,var(--accent),var(--accent2));
-                -webkit-background-clip: text;
-                background-clip: text;
-                color: transparent
-            }
-
-        .hero__welcome {
-            margin-top: 24px;
-            max-width: 600px;
-            color: var(--muted);
-            font-size: 16.5px
+        .avatar--initials::after {
+            content: 'SK'; position: absolute; inset: 4px; border-radius: 50%;
+            display: grid; place-items: center; background: var(--surface); border: 4px solid var(--bg);
+            font-size: 64px; font-weight: 750; letter-spacing: -.03em; color: var(--accent);
         }
+        @media (max-width: 860px) { .avatar--initials::after { font-size: 40px } }
 
-        .hero__cta {
-            display: flex;
-            gap: 14px;
-            margin-top: 34px;
-            flex-wrap: wrap
-        }
-
+        /* ---------- buttons ---------- */
         .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 12px 20px;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: 600;
-            border: 1px solid transparent;
-            transition: .15s
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 20px; border-radius: 10px; font-size: 14px; font-weight: 600;
+            border: 1px solid transparent; transition: background .15s, border-color .15s, color .15s, transform .15s;
         }
+        .btn:hover { transform: translateY(-1px) }
+        .btn svg { width: 16px; height: 16px }
+        .btn--solid { background: var(--accent); color: #06120d }
+        .btn--solid:hover { background: #8ee8c4 }
+        .btn--ghost { border-color: var(--border); color: var(--text); background: rgba(18, 24, 38, .6) }
+        .btn--ghost:hover { border-color: var(--accent); color: var(--accent) }
 
-        .btn--solid {
-            background: var(--accent);
-            color: #06120d
-        }
-
-            .btn--solid:hover {
-                background: #8ee8c4
-            }
-
-        .btn--ghost {
-            border-color: var(--border);
-            color: var(--text)
-        }
-
-            .btn--ghost:hover {
-                border-color: var(--accent);
-                color: var(--accent)
-            }
-
-        /* section shared */
-        section {
-            padding: 64px 0
-        }
-
+        /* ---------- sections ---------- */
+        section { padding: 80px 0; border-top: 1px solid var(--border) }
         .section-label {
-            font-family: var(--mono);
-            color: var(--accent2);
-            font-size: 12px;
-            letter-spacing: .12em;
-            text-transform: uppercase;
-            margin-bottom: 10px
+            font-family: var(--mono); color: var(--accent2); font-size: 12px;
+            letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px;
         }
+        h2 { font-size: clamp(26px, 3.4vw, 32px); font-weight: 700; letter-spacing: -.015em; margin-bottom: 8px }
+        .section-sub { color: var(--muted); font-size: 15px; max-width: 620px; margin-bottom: 40px }
 
-        h2 {
-            font-size: 28px;
-            font-weight: 700;
-            letter-spacing: -.01em;
-            margin-bottom: 8px
-        }
-
-        .section-sub {
-            color: var(--muted);
-            font-size: 15px;
-            max-width: 620px;
-            margin-bottom: 36px
-        }
-
-        /* skills grid */
-        .skills {
-            border-top: 1px solid var(--border)
-        }
-
-        .skills__grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
-            gap: 18px
-        }
-
+        /* ---------- skills ---------- */
+        .skills__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px }
         .skillcard {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 20px
+            background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 22px; transition: border-color .2s, transform .2s;
+        }
+        .skillcard:hover { border-color: var(--border-hi); transform: translateY(-2px) }
+        .skillcard__icon {
+            width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
+            background: rgba(123, 220, 181, .08); color: var(--accent); margin-bottom: 14px;
+        }
+        .skillcard__icon svg { width: 20px; height: 20px }
+        .skillcard h3 {
+            font-size: 12.5px; color: var(--text); font-family: var(--mono);
+            letter-spacing: .06em; margin-bottom: 14px; text-transform: uppercase;
+        }
+        .skillcard ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px }
+        .skillcard li {
+            background: var(--bg2); border: 1px solid var(--border); padding: 5px 11px;
+            border-radius: 8px; font-size: 13px; color: var(--text);
         }
 
-            .skillcard h3 {
-                font-size: 13px;
-                color: var(--accent);
-                font-family: var(--mono);
-                letter-spacing: .05em;
-                margin-bottom: 12px;
-                text-transform: uppercase
-            }
-
-            .skillcard ul {
-                list-style: none;
-                display: flex;
-                flex-wrap: wrap;
-                gap: 8px
-            }
-
-            .skillcard li {
-                background: var(--bg2);
-                border: 1px solid var(--border);
-                padding: 6px 11px;
-                border-radius: 8px;
-                font-size: 13px;
-                color: var(--text)
-            }
-
-        /* projects */
-        .projects {
-            border-top: 1px solid var(--border)
-        }
-
+        /* ---------- projects ---------- */
+        .projects__grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 22px; align-items: stretch }
         .project {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 30px;
-            margin-bottom: 22px;
-            transition: .2s
+            position: relative; background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 30px; transition: border-color .2s; overflow: hidden;
         }
-
-            .project:hover {
-                border-color: #37415a
-            }
-
+        .project::before {
+            content: ''; position: absolute; left: 0; top: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+        }
+        .project:hover { border-color: var(--border-hi) }
         .project__top {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 16px;
-            flex-wrap: wrap;
-            margin-bottom: 14px
+            display: flex; justify-content: space-between; align-items: flex-start;
+            gap: 16px; flex-wrap: wrap; margin-bottom: 18px;
         }
-
-        .project__title {
-            font-size: 20px;
-            font-weight: 700
-        }
-
+        .project__title { font-size: 21px; font-weight: 700; letter-spacing: -.01em }
         .project__tag {
-            font-family: var(--mono);
-            font-size: 11px;
-            color: var(--accent2);
-            border: 1px solid #2a3a5c;
-            padding: 4px 10px;
-            border-radius: 99px;
-            white-space: nowrap
+            font-family: var(--mono); font-size: 11px; color: var(--accent2);
+            border: 1px solid #2a3a5c; padding: 4px 10px; border-radius: 99px; white-space: nowrap;
         }
-
-        .project__body p {
-            color: var(--muted);
-            font-size: 14.5px;
-            margin-bottom: 10px
-        }
-
+        .project__body p { color: var(--muted); font-size: 14.5px; margin-bottom: 12px }
         .project__body strong {
-            color: var(--text)
+            display: inline-block; color: var(--text); font-family: var(--mono); font-size: 12px;
+            letter-spacing: .06em; text-transform: uppercase; margin-right: 4px;
         }
-
-        .project__stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin: 16px 0
+        .project__stack { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 }
+        .project__stack span {
+            font-family: var(--mono); font-size: 12px; background: var(--bg2);
+            border: 1px solid var(--border); padding: 5px 10px; border-radius: 7px; color: var(--muted);
         }
-
-            .project__stack span {
-                font-family: var(--mono);
-                font-size: 12px;
-                background: var(--bg2);
-                border: 1px solid var(--border);
-                padding: 5px 10px;
-                border-radius: 7px;
-                color: var(--muted)
-            }
-
-        .project__links {
-            display: flex;
-            gap: 18px;
-            margin-top: 14px
+        .project__links { display: flex; gap: 18px }
+        .project__links a {
+            font-size: 14px; font-weight: 600; color: var(--accent);
+            display: inline-flex; align-items: center; gap: 6px;
         }
+        .project__links a:hover { text-decoration: underline; text-underline-offset: 3px }
+        .project__links svg { width: 16px; height: 16px }
 
-            .project__links a {
-                font-size: 13.5px;
-                font-weight: 600;
-                color: var(--accent);
-                display: inline-flex;
-                align-items: center;
-                gap: 6px
-            }
-
-                .project__links a:hover {
-                    text-decoration: underline
-                }
-
-        /* about */
-        .about {
-            border-top: 1px solid var(--border)
+        .morecard {
+            display: flex; flex-direction: column; justify-content: center; gap: 14px;
+            border: 1px dashed var(--border-hi); border-radius: var(--radius); padding: 30px;
+            background: linear-gradient(160deg, rgba(124, 156, 255, .06), transparent 60%);
+            transition: border-color .2s, background .2s;
         }
+        .morecard:hover { border-color: var(--accent2); background: linear-gradient(160deg, rgba(124, 156, 255, .12), transparent 60%) }
+        .morecard svg { width: 34px; height: 34px; color: var(--accent2) }
+        .morecard h3 { font-size: 18px }
+        .morecard p { color: var(--muted); font-size: 14px }
+        .morecard .go { color: var(--accent2); font-weight: 600; font-size: 14px }
 
-        .about__text {
-            color: var(--muted);
-            font-size: 15.5px;
-            max-width: 680px
+        /* ---------- about ---------- */
+        .about__grid { display: grid; grid-template-columns: 1fr 280px; gap: 48px; align-items: start }
+        .about__text { color: var(--muted); font-size: 15.5px }
+        .about__text p { margin-bottom: 16px }
+        .about__text strong { color: var(--text) }
+        .about__resume { margin-top: 24px }
+        .about__card {
+            background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 22px; position: sticky; top: 88px;
         }
-
-            .about__text p {
-                margin-bottom: 16px
-            }
-
-            .about__text strong {
-                color: var(--text)
-            }
-
-        .about__resume {
-            margin-top: 22px
+        .about__card dl { display: grid; gap: 16px }
+        .about__card dt {
+            font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+            letter-spacing: .08em; text-transform: uppercase;
         }
+        .about__card dd { font-size: 15px; font-weight: 600; margin-top: 2px }
 
-        /* contact */
-        .contact {
-            border-top: 1px solid var(--border);
-            text-align: left
-        }
-
+        /* ---------- contact ---------- */
         .contact__box {
-            background: linear-gradient(135deg,#101a2e,#0d1420);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 40px
+            position: relative; overflow: hidden;
+            background: linear-gradient(135deg, #101a2e, #0d1420);
+            border: 1px solid var(--border); border-radius: 20px; padding: 48px;
         }
-
-            .contact__box p {
-                color: var(--muted);
-                max-width: 520px;
-                margin-bottom: 24px
-            }
-
-        .contact__actions {
-            display: flex;
-            gap: 14px;
-            flex-wrap: wrap
+        .contact__box::before {
+            content: ''; position: absolute; width: 420px; height: 420px; right: -120px; top: -160px;
+            background: radial-gradient(circle, rgba(123, 220, 181, .14), transparent 65%);
+            pointer-events: none;
         }
+        .contact__box p { color: var(--muted); max-width: 540px; margin-bottom: 28px; position: relative }
+        .contact__actions { display: flex; gap: 12px; flex-wrap: wrap; position: relative }
 
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 28px 0;
-            color: var(--muted);
-            font-size: 13px;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px
+        /* ---------- footer ---------- */
+        footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 13px }
+        footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px }
+        .footer__social { display: flex; gap: 8px; flex-wrap: wrap }
+        .footer__social a {
+            display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
+            border-radius: 8px; color: var(--muted); transition: color .15s, background .15s;
         }
+        .footer__social a:hover { color: var(--accent); background: var(--surface) }
+        .footer__social svg { width: 15px; height: 15px }
 
-        .footer__social {
-            display: flex;
-            gap: 18px
+        .totop {
+            position: fixed; right: 20px; bottom: 20px; z-index: 15; width: 42px; height: 42px;
+            border-radius: 12px; border: 1px solid var(--border); background: var(--surface);
+            color: var(--text); display: grid; place-items: center; cursor: pointer;
+            opacity: 0; pointer-events: none; transform: translateY(8px); transition: .2s;
         }
+        .totop.show { opacity: 1; pointer-events: auto; transform: none }
+        .totop:hover { border-color: var(--accent); color: var(--accent) }
+        .totop svg { width: 18px; height: 18px }
 
-            .footer__social a {
-                color: var(--muted)
+        /* reveal on scroll */
+        .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease }
+        .reveal.in { opacity: 1; transform: none }
+
+        /* ---------- responsive ---------- */
+        @media (max-width: 860px) {
+            .hero__grid { grid-template-columns: 1fr }
+            .avatar { width: 132px; height: 132px; order: -1 }
+            .projects__grid, .about__grid { grid-template-columns: 1fr }
+            .about__card { position: static }
+        }
+        @media (max-width: 680px) {
+            .menu-btn { display: inline-flex }
+            .navlinks {
+                display: none; position: absolute; top: 64px; left: 0; right: 0;
+                flex-direction: column; gap: 2px; padding: 10px 16px 16px;
+                background: rgba(10, 14, 20, .97); border-bottom: 1px solid var(--border);
             }
-
-                .footer__social a:hover {
-                    color: var(--accent)
-                }
-
-        @media(max-width:640px) {
-            .hero {
-                padding: 70px 0 50px
-            }
-
-            nav .navlinks {
-                display: none
-            }
-
-            section {
-                padding: 48px 0
-            }
-
-            .project__top {
-                flex-direction: column
-            }
+            .navlinks.open { display: flex }
+            .navlinks a { padding: 12px 10px }
+            .hero { padding: 56px 0 56px }
+            section { padding: 56px 0 }
+            .project, .morecard { padding: 22px }
+            .contact__box { padding: 28px }
+            .project__top { flex-direction: column; gap: 10px }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto }
+            .stackstrip__track, .hero__eyebrow::before { animation: none }
+            .reveal { opacity: 1; transform: none; transition: none }
+            .btn:hover, .skillcard:hover { transform: none }
         }
     </style>
 </head>
 <body>
 
-    <div class="stackstrip">
+    <div class="stackstrip" aria-hidden="true">
         <div class="stackstrip__track" id="stackTrack"></div>
     </div>
 
     <nav>
         <div class="wrap">
-            <div class="brand">Sanjiv<span>.</span>Khare</div>
-            <div class="navlinks">
+            <a href="#" class="brand">Sanjiv<span>.</span>Khare</a>
+            <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+            <div class="navlinks" id="navLinks">
                 <a href="#about">About</a>
                 <a href="#skills">Stack</a>
                 <a href="#projects">Projects</a>
-                <a href="#contact">Contact</a>
+                <a href="#contact" class="navlinks__cta">Contact</a>
             </div>
         </div>
     </nav>
 
     <header class="hero">
-        <div class="wrap">
-            <div class="hero__eyebrow">Available for backend .NET roles</div>
-            <h1>Hey, I'm Sanjiv — I build <span class="grad">reliable backend systems</span> on .NET.</h1>
-            <p class="hero__welcome">
-                Welcome! I'm a backend engineer based in Pune, India, with three years of experience
-                writing ASP.NET Core APIs, designing SQL Server data layers, and untangling legacy .NET
-                Framework applications that everyone else is afraid to touch. This page is a quick look
-                at how I build things and what I've shipped — take a look around.
-            </p>
-            <div class="hero__cta">
-                <a href="#projects" class="btn btn--solid">See my work &rarr;</a>
-                <a href="#contact" class="btn btn--ghost">Get in touch</a>
-                <!-- TODO: replace with your real GitHub raw/release link once resume.pdf is pushed to the repo -->
-                <a href="./OtherFiles/Sanjiv_Resume.pdf" class="btn btn--ghost" download>Download Resume &rarr;</a>
+        <div class="wrap hero__grid">
+            <div>
+                <div class="hero__eyebrow">Available for backend .NET roles</div>
+                <h1>Hey, I'm Sanjiv — I build <span class="grad">reliable backend systems</span> on .NET.</h1>
+                <p class="hero__welcome">
+                    Welcome! I'm a backend engineer based in Pune, India, with three years of experience
+                    writing ASP.NET Core APIs, designing SQL Server data layers, and untangling legacy .NET
+                    Framework applications that everyone else is afraid to touch. This page is a quick look
+                    at how I build things and what I've shipped — take a look around.
+                </p>
+                <div class="hero__cta">
+                    <a href="#projects" class="btn btn--solid">See my work &rarr;</a>
+                    <a href="#contact" class="btn btn--ghost">Get in touch</a>
+                    <a href="./OtherFiles/Sanjiv_Resume.pdf" class="btn btn--ghost" download>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+                        Resume
+                    </a>
+                </div>
+                <div class="hero__facts">
+                    <span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+                        Pune, India
+                    </span>
+                    <span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                        3 years experience
+                    </span>
+                    <span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9-4 3 4 3m8-6 4 3-4 3m-2.5-9-3 12"/></svg>
+                        C# · .NET 8 · SQL Server
+                    </span>
+                </div>
+            </div>
+            <div class="avatar">
+                <img src="https://avatars.githubusercontent.com/u/255789980?v=4" alt="Sanjiv Khare" width="220" height="220"
+                     onerror="this.parentNode.classList.add('avatar--initials');this.remove()">
             </div>
         </div>
     </header>
 
+    <main>
     <section class="skills" id="skills">
         <div class="wrap">
             <div class="section-label">Tech Stack</div>
             <h2>What I work with</h2>
             <p class="section-sub">The tools I reach for daily, grouped by where they sit in a backend system.</p>
             <div class="skills__grid">
-                <div class="skillcard">
+                <div class="skillcard reveal">
+                    <div class="skillcard__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9-4 3 4 3m8-6 4 3-4 3m-2.5-9-3 12"/></svg></div>
                     <h3>Languages &amp; Frameworks</h3>
                     <ul><li>C#</li><li>.NET 8</li><li>ASP.NET Core</li><li>ASP.NET Framework 4.8</li></ul>
                 </div>
-                <div class="skillcard">
+                <div class="skillcard reveal">
+                    <div class="skillcard__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
                     <h3>Data Layer</h3>
                     <ul><li>Entity Framework Core</li><li>SQL Server</li><li>T-SQL</li><li>LINQ</li></ul>
                 </div>
-                <div class="skillcard">
+                <div class="skillcard reveal">
+                    <div class="skillcard__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
                     <h3>APIs &amp; Auth</h3>
                     <ul><li>REST APIs</li><li>JWT</li><li>Swagger / OpenAPI</li></ul>
                 </div>
-                <div class="skillcard">
+                <div class="skillcard reveal">
+                    <div class="skillcard__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
                     <h3>Tooling</h3>
                     <ul><li>Git &amp; GitHub</li><li>Postman</li><li>Telerik UI</li><li>Agile / Scrum</li></ul>
                 </div>
@@ -557,30 +446,39 @@
             <h2>Projects</h2>
             <p class="section-sub">A couple of things I've built that show how I think through backend problems.</p>
 
-            <div class="project">
-                <div class="project__top">
-                    <div class="project__title">FileOrganizer</div>
-                    <div class="project__tag">.NET 8 Console App</div>
-                </div>
-                <div class="project__body">
-                    <p><strong>Problem:</strong> manually sorting hundreds of downloaded files by type was eating real time every week.</p>
-                    <p><strong>Decision:</strong> built a .NET 8 console app rather than a Windows Service — it needed zero admin install, was easier to debug during development, and Windows Task Scheduler already solved the "run this daily" problem without extra infrastructure.</p>
-                    <p><strong>Result:</strong> the app scans a target folder recursively, classifies files by extension, and organizes them into subfolders automatically on a schedule with no manual intervention.</p>
-                    <div class="project__stack">
-                        <span>C#</span><span>.NET 8</span><span>File I/O</span><span>Task Scheduler</span>
+            <div class="projects__grid">
+                <article class="project reveal">
+                    <div class="project__top">
+                        <div class="project__title">FileOrganizer</div>
+                        <div class="project__tag">.NET 8 Console App</div>
                     </div>
-                </div>
-                <div class="project__links">
-                    <a href="https://github.com/SanjivKhareGitSync/file-organizer">Source &rarr;</a>
-                </div>
+                    <div class="project__body">
+                        <p><strong>Problem</strong> manually sorting hundreds of downloaded files by type was eating real time every week.</p>
+                        <p><strong>Decision</strong> built a .NET 8 console app rather than a Windows Service — it needed zero admin install, was easier to debug during development, and Windows Task Scheduler already solved the "run this daily" problem without extra infrastructure.</p>
+                        <p><strong>Result</strong> the app scans a target folder recursively, classifies files by extension, and organizes them into subfolders automatically on a schedule with no manual intervention.</p>
+                        <div class="project__stack">
+                            <span>C#</span><span>.NET 8</span><span>File I/O</span><span>Task Scheduler</span>
+                        </div>
+                    </div>
+                    <div class="project__links">
+                        <a href="https://github.com/SanjivKhareGitSync/File-Organizer">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.100-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.900 3.900 0 0 1 1-2.7 3.600 3.600 0 0 1 .1-2.7s.8-.3 2.8 1a9.600 9.600 0 0 1 5 0c1.900-1.300 2.800-1 2.800-1 .4 1 .4 1.900.1 2.700a3.900 3.900 0 0 1 1 2.700c0 3.900-2.400 4.700-4.600 5 .4.300.7.900.7 1.900v2.800c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+                            View source &rarr;
+                        </a>
+                    </div>
+                </article>
+
+                <a class="morecard reveal" href="https://github.com/SanjivKhareGitSync?tab=repositories">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6l2 2h8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M12 11v6m-3-3h6"/></svg>
+                    <h3>More on GitHub</h3>
+                    <p>Experiments, side projects and work in progress — all in C# and .NET.</p>
+                    <span class="go">Browse repositories &rarr;</span>
+                </a>
             </div>
-            
-
-
         </div>
 
         <!--<div class="wrap">
-            <p class="section-sub">Extras</p>            
+            <p class="section-sub">Extras</p>
             <div class="project">
                 <div class="project__top">
                     <div class="project__title">Get Ready with me — .NET Interview Prep Tool</div>
@@ -599,45 +497,54 @@
                     <a href="./NewWayToLearn/PreparationRange.html">Click to start &rarr;</a>
                 </div>
             </div>
-        </div>--> 
-
+        </div>-->
     </section>
 
     <section class="about" id="about">
         <div class="wrap">
             <div class="section-label">About</div>
             <h2>A bit more about me</h2>
-            <div class="about__text">
-                <p>
-                    I'm a backend .NET engineer with <strong>3 years of professional experience</strong>,
-                    most of it spent on enterprise systems where reliability matters more than novelty.
-                    My day-to-day has ranged from building new functionality — bulk data-processing
-                    workflows, QR-based scanning integrations, automated third-party paint-scale
-                    integrations, and KPI analytics dashboards — to maintaining and modernizing a large
-                    ASP.NET Framework 4.8 application built with Telerik UI controls and backed by SQL
-                    Server.
-                </p>
-                <p>
-                    That mix means I spend as much time reading and untangling existing code as I do
-                    writing new code — figuring out why something was built a certain way before deciding
-                    what's safe to change. I've also worked directly with REST APIs, JWT authentication,
-                    EF Core, and background services on newer .NET 8 projects, and I'm continuing to build
-                    toward deeper cloud and microservices experience.
-                </p>
-                <p>
-                    Outside client work, I build small projects (see above) to explore ideas I don't
-                    always get to touch day-to-day.
-                </p>
-                <div class="about__resume">
-                    <a href="./OtherFiles/Sanjiv_Resume.pdf" class="btn btn--ghost" download>Download Resume &rarr;</a>
+            <div class="about__grid">
+                <div class="about__text">
+                    <p>
+                        I'm a backend .NET engineer with <strong>3 years of professional experience</strong>,
+                        most of it spent on enterprise systems where reliability matters more than novelty.
+                        My day-to-day has ranged from building new functionality — bulk data-processing
+                        workflows, QR-based scanning integrations, automated third-party paint-scale
+                        integrations, and KPI analytics dashboards — to maintaining and modernizing a large
+                        ASP.NET Framework 4.8 application built with Telerik UI controls and backed by SQL
+                        Server.
+                    </p>
+                    <p>
+                        That mix means I spend as much time reading and untangling existing code as I do
+                        writing new code — figuring out why something was built a certain way before deciding
+                        what's safe to change. I've also worked directly with REST APIs, JWT authentication,
+                        EF Core, and background services on newer .NET 8 projects, and I'm continuing to build
+                        toward deeper cloud and microservices experience.
+                    </p>
+                    <p>
+                        Outside client work, I build small projects (see above) to explore ideas I don't
+                        always get to touch day-to-day.
+                    </p>
+                    <div class="about__resume">
+                        <a href="./OtherFiles/Sanjiv_Resume.pdf" class="btn btn--ghost" download>Download Resume &rarr;</a>
+                    </div>
                 </div>
+                <aside class="about__card reveal">
+                    <dl>
+                        <div><dt>Role</dt><dd>Backend .NET Engineer</dd></div>
+                        <div><dt>Experience</dt><dd>3 years</dd></div>
+                        <div><dt>Location</dt><dd>Pune, India</dd></div>
+                        <div><dt>Focus</dt><dd>APIs, data layers, legacy modernization</dd></div>
+                    </dl>
+                </aside>
             </div>
         </div>
     </section>
 
     <section class="contact" id="contact">
         <div class="wrap">
-            <div class="contact__box">
+            <div class="contact__box reveal">
                 <div class="section-label">Contact</div>
                 <h2>Let's talk</h2>
                 <p>
@@ -647,35 +554,75 @@
                 </p>
                 <div class="contact__actions">
                     <a href="mailto:sanjivjazz@gmail.com" class="btn btn--solid">sanjivjazz@gmail.com &rarr;</a>
+                    <a href="https://www.linkedin.com/in/sanjiv-khare-594b5686" class="btn btn--ghost">LinkedIn</a>
                     <a href="./OtherFiles/Sanjiv_Resume.pdf" class="btn btn--ghost" download>Download Resume &rarr;</a>
                 </div>
             </div>
         </div>
     </section>
+    </main>
 
     <footer>
-        <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;width:100%">
+        <div class="wrap">
             <span>&copy; 2026 Sanjiv Khare.</span>
             <div class="footer__social">
-                <a href="https://github.com/SanjivKhareGitSync">GitHub</a>
-                <a href="https://www.linkedin.com/in/sanjiv-khare-594b5686">LinkedIn</a>
-                <a href="mailto:sanjivjazz@gmail.com">Email</a>
+                <a href="https://github.com/SanjivKhareGitSync">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .4 1 .4 1.9.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+                    GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/sanjiv-khare-594b5686">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5z"/></svg>
+                    LinkedIn
+                </a>
+                <a href="mailto:sanjivjazz@gmail.com">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                    Email
+                </a>
                 <a href="./NewWayToLearn/PreparationRange.html">Extras</a>
             </div>
         </div>
     </footer>
 
+    <button class="totop" id="toTop" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+    </button>
+
     <script>
-const stack=['C#','.NET 8','ASP.NET Core','ASP.NET Framework 4.8','Entity Framework Core','SQL Server','T-SQL','LINQ','REST APIs','JWT Auth','Swagger','Telerik UI','Git & GitHub','Postman','Agile/Scrum'];
-const track=document.getElementById('stackTrack');
-function buildTrack(){
-  let html='';
-  for(let i=0;i<2;i++){
-    stack.forEach(s=>{ html+='<span class="stackstrip__item"><b>&bull;</b> '+s+'</span>'; });
-  }
-  track.innerHTML=html;
-}
-buildTrack();
+        // Scrolling tech strip
+        const stack = ['C#', '.NET 8', 'ASP.NET Core', 'ASP.NET Framework 4.8', 'Entity Framework Core', 'SQL Server', 'T-SQL', 'LINQ', 'REST APIs', 'JWT Auth', 'Swagger', 'Telerik UI', 'Git & GitHub', 'Postman', 'Agile/Scrum'];
+        const track = document.getElementById('stackTrack');
+        let html = '';
+        for (let i = 0; i < 2; i++) {
+            stack.forEach(s => { html += '<span class="stackstrip__item"><b>&bull;</b> ' + s.replace('&', '&amp;') + '</span>'; });
+        }
+        track.innerHTML = html;
+
+        // Mobile menu
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        menuBtn.addEventListener('click', () => {
+            const open = navLinks.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', open);
+        });
+        navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+        }));
+
+        // Back-to-top button
+        const toTop = document.getElementById('toTop');
+        window.addEventListener('scroll', () => toTop.classList.toggle('show', window.scrollY > 600), { passive: true });
+        toTop.addEventListener('click', () => window.scrollTo({ top: 0 }));
+
+        // Fade-in on scroll
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+            }, { threshold: .12 });
+            document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+        } else {
+            document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+        }
     </script>
 
 </body>
